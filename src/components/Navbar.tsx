@@ -40,8 +40,14 @@ export default function Navbar({ theme, onToggleTheme, resumeAvailable }: Props)
       }`}
     >
       <nav aria-label="Primary" className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-        <a href="#home" className="text-xl font-extrabold tracking-tight" onClick={() => setOpen(false)}>
-          <span className="grad-text">KM.</span>
+        <a href="#home" className="flex shrink-0 rounded-full" onClick={() => setOpen(false)}>
+          <img
+            src="/mkphoto.jpeg"
+            alt="Sri Mani Krishna - Home"
+            width={44}
+            height={44}
+            className="h-11 w-11 rounded-full border-2 border-cyan object-cover object-top"
+          />
         </a>
 
         <ul className="hidden items-center gap-0.5 lg:flex">
