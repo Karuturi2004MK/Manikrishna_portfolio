@@ -28,6 +28,12 @@
 }
 
 html { scroll-behavior: smooth; }
+
+/* Desktop screen fit: anni rem sizes 80% */
+@media (min-width: 1024px) {
+  html { font-size: 80%; }
+}
+
 body {
   @apply bg-bg font-sans text-fg antialiased;
   overflow-x: hidden;
