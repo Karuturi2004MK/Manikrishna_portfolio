@@ -40,5 +40,27 @@ export async function POST(request: Request) {
     console.error("EmailVyn error", res.status, await res.text());
     return reply(false, 502);
   }
+
+  // Auto-reply to the visitor. If it fails, the form still succeeds.
+  // Only plain names are used, so the form cannot be used to mail links to others.
+  const plainName = name.replace(/\./g, " ").replace(/\s+/g, " ").trim();
+  const safeName = /^[\p{L}\p{M} ']{1,40}$/u.test(plainName) ? plainName : "there";
+  try {
+    const auto = await fetch(`${BASE_URL}/v3/${DOMAIN}/messages`, {
+      method: "POST",
+      headers: { Authorization: `Basic ${btoa(`api:${key}`)}` },
+      body: new URLSearchParams({
+        from: `Sri Mani Krishna <contact@${DOMAIN}>`,
+        to: email,
+        subject: "Thanks for reaching out",
+        text: `Hi ${safeName},\n\nThanks for reaching out through my portfolio. I'd be happy to discuss this further.\n\nRegards,\nSri Mani Krishna`,
+        "h:Reply-To": TO,
+      }),
+    });
+    if (!auto.ok) console.error("Auto-reply error", auto.status, await auto.text());
+  } catch (error) {
+    console.error("Auto-reply error", error);
+  }
+
   return reply(true, 200);
 }
