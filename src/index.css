@@ -28,12 +28,6 @@
 }
 
 html { scroll-behavior: smooth; }
-
-/* Desktop screen fit: anni rem sizes 80% */
-@media (min-width: 1024px) {
-  html { font-size: 80%; }
-}
-
 body {
   @apply bg-bg font-sans text-fg antialiased;
   overflow-x: hidden;
@@ -68,7 +62,7 @@ section[id] { scroll-margin-top: 5rem; }
   .grad-bg { background-image: linear-gradient(90deg, #8b5cf6, #3b82f6, #22d3ee); }
   .accent { color: rgb(var(--accent-text)); }
   .section-pad { @apply px-5 py-20 sm:px-8 md:py-28; }
-  .container-x { @apply mx-auto w-full max-w-6xl; }
+  .container-x { @apply mx-auto w-full max-w-[90rem]; }
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition duration-300;
   }
