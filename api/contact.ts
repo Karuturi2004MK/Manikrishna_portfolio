@@ -52,8 +52,18 @@ export async function POST(request: Request) {
       body: new URLSearchParams({
         from: `Sri Mani Krishna <contact@${DOMAIN}>`,
         to: email,
-        subject: "Thanks for reaching out",
-        text: `Hi ${safeName},\n\nThanks for reaching out through my portfolio. I'd be happy to discuss this further.\n\nRegards,\nSri Mani Krishna`,
+        subject: "Great to hear from you",
+        text: [
+          `Hi ${safeName},`,
+          "",
+          "Thanks for visiting my portfolio and taking the time to write. It's great to hear from you.",
+          "",
+          "I've received your message and I'm looking forward to the conversation. I'll get back to you soon.",
+          "",
+          "Warm regards,",
+          "Sri Mani Krishna",
+          "AI enthusiast | karuturisrimanikrishna.com",
+        ].join("\n"),
         "h:Reply-To": TO,
       }),
     });
