@@ -28,7 +28,7 @@ export async function POST(request: Request) {
     method: "POST",
     headers: { Authorization: `Basic ${btoa(`api:${key}`)}` },
     body: new URLSearchParams({
-      from: `Portfolio Contact <contact@${DOMAIN}>`,
+      from: `"${name.replace(/["\\<>@]/g, "")} via Portfolio" <contact@${DOMAIN}>`,
       to: TO,
       subject: `Portfolio enquiry from ${name}`,
       text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
