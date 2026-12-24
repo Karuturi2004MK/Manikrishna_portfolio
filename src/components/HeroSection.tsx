@@ -17,7 +17,8 @@ export default function HeroSection({ resumeAvailable }: { resumeAvailable: bool
             <span aria-hidden className="h-px w-14 grad-bg" /> Hello, I'm
           </p>
           <h1 id="hero-title" className="text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl xl:text-7xl">
-            Karuturi <span className="grad-text">Sri Mani</span> Krishna
+          <span className="block">Karuturi</span>
+          <span className="grad-text block w-fit">Sri Mani Krishna</span>
           </h1>
 
           <p className="mt-5 flex h-9 items-center text-xl font-semibold sm:text-2xl" aria-label={PROFILE.roles.join(", ")}>
@@ -34,7 +35,7 @@ export default function HeroSection({ resumeAvailable }: { resumeAvailable: bool
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             {resumeAvailable ? (
-              <a href={PROFILE.resume} download="Karuturi-Sri-Mani-Krishna-Resume.pdf" className="btn btn-primary"><Download size={18} aria-hidden /> Download Resume</a>
+              <a href={PROFILE.resume} download="Karuturi-Manikrishna-Resume.pdf" className="btn btn-primary"><Download size={18} aria-hidden /> Download Resume</a>
             ) : (
               <button type="button" disabled className="btn btn-primary cursor-not-allowed opacity-50" title="Add resume.pdf to the public folder">
                 <Download size={18} aria-hidden /> {resumeAvailable === null ? "Checking resume…" : "Resume unavailable"}
