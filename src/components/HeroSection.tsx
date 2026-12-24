@@ -17,8 +17,8 @@ export default function HeroSection({ resumeAvailable }: { resumeAvailable: bool
             <span aria-hidden className="h-px w-14 grad-bg" /> Hello, I'm
           </p>
           <h1 id="hero-title" className="text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl xl:text-7xl">
-          <span className="block">Karuturi</span>
-          <span className="grad-text block w-fit">Sri Mani Krishna</span>
+            <span className="block">Karuturi</span>
+            <span className="grad-text block w-fit">Sri Mani Krishna</span>
           </h1>
 
           <p className="mt-5 flex h-9 items-center text-xl font-semibold sm:text-2xl" aria-label={PROFILE.roles.join(", ")}>
