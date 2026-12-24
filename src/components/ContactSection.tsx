@@ -10,9 +10,6 @@ type Errors = Partial<Record<"name" | "email" | "message", string>>;
 type Status = { type: "idle" | "sending" | "sent" } | { type: "error"; fallback: string };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-// Web3Forms access key (public by design)
-const WEB3FORMS_KEY = "056fe7ad-df59-4a2f-b3f8-8d617f6dc4d5";
-
 export default function ContactSection() {
   const [values, setValues] = useState({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState<Errors>({});
@@ -39,13 +36,13 @@ export default function ContactSection() {
     setStatus({ type: "sending" });
 
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject, name, email, message }),
+        body: JSON.stringify({ name, email, message }),
       });
       const data = await res.json();
-      if (!data.success) throw new Error(data.message);
+      if (!data.success) throw new Error("Send failed");
       setValues({ name: "", email: "", message: "" });
       setStatus({ type: "sent" });
     } catch {
