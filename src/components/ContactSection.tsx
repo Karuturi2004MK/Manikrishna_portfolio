@@ -7,12 +7,16 @@ import SectionHeading from "./SectionHeading";
 import SocialLinks from "./SocialLinks";
 
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
+type Status = { type: "idle" | "sending" | "sent" } | { type: "error"; fallback: string };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+// Web3Forms access key (public by design)
+const WEB3FORMS_KEY = "056fe7ad-df59-4a2f-b3f8-8d617f6dc4d5";
 
 export default function ContactSection() {
   const [values, setValues] = useState({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState<Errors>({});
-  const [notice, setNotice] = useState<{ fallback: string } | null>(null);
+  const [status, setStatus] = useState<Status>({ type: "idle" });
   const [copied, setCopied] = useState(false);
 
   const validate = (): Errors => {
@@ -24,16 +28,30 @@ export default function ContactSection() {
     return e;
   };
 
-  const onSubmit = (ev: FormEvent) => {
+  const onSubmit = async (ev: FormEvent) => {
     ev.preventDefault();
+    if (status.type === "sending") return;
     const e = validate();
     setErrors(e);
-    if (Object.keys(e).length) { setNotice(null); return; }
+    if (Object.keys(e).length) { setStatus({ type: "idle" }); return; }
     const name = values.name.trim(), email = values.email.trim(), message = values.message.trim();
     const subject = `Portfolio enquiry from ${name}`;
-    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
-    window.open(gmailCompose(PROFILE.email, subject, body), "_blank", "noopener,noreferrer");
-    setNotice({ fallback: mailtoUrl(PROFILE.email, subject, body) });
+    setStatus({ type: "sending" });
+
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject, name, email, message }),
+      });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.message);
+      setValues({ name: "", email: "", message: "" });
+      setStatus({ type: "sent" });
+    } catch {
+      const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+      setStatus({ type: "error", fallback: mailtoUrl(PROFILE.email, subject, body) });
+    }
   };
 
   const copyPhone = async () => {
@@ -114,15 +132,16 @@ export default function ContactSection() {
                 <textarea rows={5} placeholder="How can I help?" {...field("message")} />
                 <Err k="message" />
               </div>
-              <button type="submit" className="btn btn-primary w-full"><Send size={17} aria-hidden /> Send Message</button>
+              <button type="submit" disabled={status.type === "sending"} className="btn btn-primary w-full disabled:opacity-60">
+                <Send size={17} aria-hidden /> {status.type === "sending" ? "Sending..." : "Send Message"}
+              </button>
               <p className="text-xs leading-relaxed text-muted" role="status" aria-live="polite">
-                {notice ? (
+                {status.type === "sent" && "Message sent! I'll get back to you soon."}
+                {status.type === "error" && (
                   <>
-                    Gmail has opened in a new tab with your message filled in. Nothing has been sent yet; press Send in Gmail.{" "}
-                    <a href={notice.fallback} className="accent underline">Use my default email app instead</a>
+                    Sorry, your message could not be sent.{" "}
+                    <a href={status.fallback} className="accent underline">Send it from your email app instead</a>
                   </>
-                ) : (
-                  "This button opens Gmail with your message filled in. Nothing is sent until you press Send there."
                 )}
               </p>
             </form>
