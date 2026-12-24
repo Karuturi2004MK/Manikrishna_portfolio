@@ -3,7 +3,7 @@ declare const process: { env: Record<string, string | undefined> };
 
 const BASE_URL = "https://api.emailvyn.com";
 const DOMAIN = "mail.karuturisrimanikrishna.com"; // must be verified in EmailVyn
-const TO = "srimanikrishna1112@gmail.com";
+const TO = "contact@karuturisrimanikrishna.com";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const reply = (success: boolean, status: number) => Response.json({ success }, { status });
