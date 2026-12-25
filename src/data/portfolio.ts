@@ -35,7 +35,7 @@ export type SocialId = "github" | "linkedin" | "x" | "instagram" | "substack" | 
 
 export const SOCIALS: { id: SocialId; label: string; url: string }[] = [
   { id: "github", label: "GitHub", url: "https://github.com/Karuturi2004MK" },
-  { id: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/karuturi-sri-mani-krishna-7757122a5/" },
+  { id: "linkedin", label: "LinkedIn", url: "https://www.https://www.linkedin.com/in/manikrishna-karuturi-7757122a5/" },
   { id: "x", label: "X", url: "https://x.com/karuturi2004mk" },
   { id: "instagram", label: "Instagram", url: "https://www.instagram.com/karuturisrimanikrishna/" },
   { id: "substack", label: "Substack", url: "https://substack.com/@karuturi2004mk" },
