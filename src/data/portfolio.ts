@@ -37,7 +37,7 @@ export const SOCIALS: { id: SocialId; label: string; url: string }[] = [
   { id: "github", label: "GitHub", url: "https://github.com/Karuturi2004MK" },
   { id: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/manikrishna-karuturi-7757122a5/" },
   { id: "x", label: "X", url: "https://x.com/karuturi2004mk" },
-  { id: "instagram", label: "Instagram", url: "https://www.instagram.com/karuturisrimanikrishna/" },
+  { id: "instagram", label: "Instagram", url: "https://www.instagram.com/genai_mk/" },
   { id: "substack", label: "Substack", url: "https://substack.com/@karuturi2004mk" },
   { id: "facebook", label: "Facebook", url: "https://www.facebook.com/profile.php?id=61597331639495" },
   { id: "quora", label: "Quora", url: "https://www.quora.com/profile/KARUTURI-SRI-MANI-KRISHNA/" },
